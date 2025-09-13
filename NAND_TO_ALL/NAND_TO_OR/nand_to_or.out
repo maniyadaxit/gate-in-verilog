@@ -1,0 +1,60 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001ca18f45b40 .scope module, "tb_or_using_nand" "tb_or_using_nand" 2 21;
+ .timescale -9 -12;
+v000001ca18f45e60_0 .var "a", 0 0;
+v000001ca18f45f00_0 .var "b", 0 0;
+v000001ca18efbe00_0 .net "y", 0 0, L_000001ca18efbea0;  1 drivers
+S_000001ca18f45cd0 .scope module, "dut" "or_using_nand" 2 25, 2 4 0, S_000001ca18f45b40;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "y";
+L_000001ca18f45fa0 .functor NAND 1, v000001ca18f45e60_0, v000001ca18f45e60_0, C4<1>, C4<1>;
+L_000001ca18ef7100 .functor NAND 1, v000001ca18f45f00_0, v000001ca18f45f00_0, C4<1>, C4<1>;
+L_000001ca18efbea0 .functor NAND 1, L_000001ca18f45fa0, L_000001ca18ef7100, C4<1>, C4<1>;
+v000001ca18efb3a0_0 .net "a", 0 0, v000001ca18f45e60_0;  1 drivers
+v000001ca18ef7330_0 .net "a_inv", 0 0, L_000001ca18f45fa0;  1 drivers
+v000001ca18ef7550_0 .net "b", 0 0, v000001ca18f45f00_0;  1 drivers
+v000001ca18ef8b40_0 .net "b_inv", 0 0, L_000001ca18ef7100;  1 drivers
+v000001ca18ef7060_0 .net "y", 0 0, L_000001ca18efbea0;  alias, 1 drivers
+    .scope S_000001ca18f45b40;
+T_0 ;
+    %vpi_call 2 32 "$dumpfile", "or_using_nand.vcd" {0 0 0};
+    %vpi_call 2 33 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001ca18f45b40 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001ca18f45e60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001ca18f45f00_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001ca18f45e60_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001ca18f45f00_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001ca18f45e60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001ca18f45f00_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001ca18f45e60_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001ca18f45f00_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 40 "$display", "Test Complete" {0 0 0};
+    %vpi_call 2 41 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "nand_to_or.v";

@@ -1,0 +1,56 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000002a6f3289ba0 .scope module, "tb_or_gate" "tb_or_gate" 2 13;
+ .timescale -9 -12;
+v000002a6f3287080_0 .var "a", 0 0;
+v000002a6f3435190_0 .var "b", 0 0;
+v000002a6f3435230_0 .net "y", 0 0, L_000002a6f3287330;  1 drivers
+S_000002a6f3435000 .scope module, "dut" "or_gate" 2 19, 2 4 0, S_000002a6f3289ba0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "y";
+L_000002a6f3287330 .functor OR 1, v000002a6f3287080_0, v000002a6f3435190_0, C4<0>, C4<0>;
+v000002a6f3287550_0 .net "a", 0 0, v000002a6f3287080_0;  1 drivers
+v000002a6f328bf40_0 .net "b", 0 0, v000002a6f3435190_0;  1 drivers
+v000002a6f3288540_0 .net "y", 0 0, L_000002a6f3287330;  alias, 1 drivers
+    .scope S_000002a6f3289ba0;
+T_0 ;
+    %vpi_call 2 27 "$dumpfile", "or_gate.vcd" {0 0 0};
+    %vpi_call 2 28 "$dumpvars", 32'sb00000000000000000000000000000000, S_000002a6f3289ba0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002a6f3287080_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002a6f3435190_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002a6f3287080_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000002a6f3435190_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000002a6f3287080_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002a6f3435190_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000002a6f3287080_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000002a6f3435190_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 36 "$display", "Test Complete" {0 0 0};
+    %vpi_call 2 37 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "or_gate.v";
